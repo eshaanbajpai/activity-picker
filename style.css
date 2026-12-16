@@ -7,6 +7,9 @@
   --accent-dark: #0a4f40;
   --tint: #e4f1ec;
   --error: #a82a1c;
+  --notice-text: #5c3a00;
+  --notice-line: #b26a00;
+  --notice-background: #fff0c9;
   --radius: 6px;
 }
 
@@ -277,6 +280,16 @@ input[aria-invalid="true"] {
   font-size: 2rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
+}
+
+/* Shown when no favorite could be used */
+.notice {
+  padding: 12px 14px;
+  border: 2px solid var(--notice-line);
+  border-radius: var(--radius);
+  background: var(--notice-background);
+  color: var(--notice-text);
+  font-weight: 600;
 }
 
 .details {

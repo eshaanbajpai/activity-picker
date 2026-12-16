@@ -33,24 +33,30 @@ function findMatches(activities, choices) {
 }
 
 // Favorites are a preference: use them if any fit, otherwise use everything.
-// Returns the matches and a short note to show the user.
+// Returns the matches, plus a notice if the favorites couldn't be used.
 function getMatches(choices) {
-  if (choices.favoritesFirst) {
-    const favoriteMatches = findMatches(getFavorites(), choices);
-    if (favoriteMatches.length > 0) {
-      const note = favoriteMatches.length === 1 ? "This is your only favorite that fits." : "";
-      return { matches: favoriteMatches, note };
-    }
+  const allMatches = findMatches(getAllActivities(), choices);
+  if (!choices.favoritesFirst) {
+    return { matches: allMatches, notice: "" };
   }
 
-  const matches = findMatches(getAllActivities(), choices);
-  let note = "";
-  if (choices.favoritesFirst) {
-    note = "None of your favorites fit, so here's something else.";
-  } else if (matches.length === 1) {
-    note = "This is the only activity that fits.";
+  const favorites = getFavorites();
+  const favoriteMatches = findMatches(favorites, choices);
+  if (favoriteMatches.length > 0) {
+    return { matches: favoriteMatches, notice: "" };
   }
-  return { matches, note };
+
+  const notice = favorites.length === 0
+    ? "You haven't saved any favorites yet, so here's something else."
+    : "None of your favorites fit, so here's something else.";
+  return { matches: allMatches, notice };
+}
+
+// Show text in an element, or hide the element if there is no text.
+function showText(id, text) {
+  const element = document.getElementById(id);
+  element.textContent = text;
+  element.hidden = text === "";
 }
 
 // Pick at random, avoiding the activity already on screen when possible.
@@ -70,12 +76,13 @@ function showPanel(panel) {
 
 function suggestActivity() {
   const formData = new FormData(form);
-  const { matches, note } = getMatches({
+  const choices = {
     time: formData.get("time"),
     energy: formData.get("energy"),
     favoritesFirst: formData.has("favorites"), // a checkbox is only included when checked
     outdoorOnly: formData.has("outdoor"),
-  });
+  };
+  const { matches, notice } = getMatches(choices);
 
   if (matches.length === 0) {
     currentActivity = null;
@@ -85,15 +92,18 @@ function suggestActivity() {
 
   currentActivity = pickRandom(matches);
 
-  const description = document.getElementById("suggestion-description");
-  document.getElementById("suggestion-name").textContent = currentActivity.name;
-  description.textContent = currentActivity.description || "";
-  description.hidden = !currentActivity.description;
-  document.getElementById("suggestion-details").textContent = describeActivity(currentActivity);
+  let note = "";
+  if (matches.length === 1) {
+    note = choices.favoritesFirst && notice === ""
+      ? "This is your only favorite that fits."
+      : "This is the only activity that fits.";
+  }
 
-  const noteElement = document.getElementById("suggestion-note");
-  noteElement.textContent = note;
-  noteElement.hidden = note === "";
+  showText("favorites-notice", notice);
+  showText("suggestion-name", currentActivity.name);
+  showText("suggestion-description", currentActivity.description || "");
+  showText("suggestion-details", describeActivity(currentActivity));
+  showText("suggestion-note", note);
 
   updateFavoriteButton();
   showPanel(suggestionPanel);
