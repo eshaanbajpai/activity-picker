@@ -15,4 +15,6 @@ function removeFavorite(activity) {
   showFavorites();
 }
 
-showFavorites();
+// "pageshow" runs on every visit, including when the user comes back
+// with the browser's Back or Forward button.
+window.addEventListener("pageshow", showFavorites);

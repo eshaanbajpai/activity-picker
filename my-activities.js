@@ -2,6 +2,7 @@
 
 const addForm = document.getElementById("add-form");
 const nameInput = document.getElementById("activity-name");
+const favoriteCheckbox = document.getElementById("add-to-favorites");
 const formMessage = document.getElementById("form-message");
 const myList = document.getElementById("my-list");
 const myEmpty = document.getElementById("my-empty");
@@ -37,21 +38,39 @@ function addMyActivity(event) {
     return;
   }
 
-  myActivities.push({
+  const newActivity = {
     name: name,
     time: choices.get("time"),
     energy: [choices.get("energy")],
     outdoor: choices.get("place") === "outdoors",
-  });
+  };
+  myActivities.push(newActivity);
 
   if (!saveList(MY_ACTIVITIES_KEY, myActivities)) {
     showMessage("Your browser couldn't save this activity.", true);
     return;
   }
 
+  if (!favoriteCheckbox.checked) {
+    showMessage(`Added "${name}".`, false);
+  } else if (addToFavorites(newActivity)) {
+    showMessage(`Added "${name}" and saved it to your favorites.`, false);
+  } else {
+    showMessage(`Added "${name}", but your browser couldn't save it to your favorites.`, true);
+  }
+
   nameInput.value = "";
-  showMessage(`Added "${name}".`, false);
+  favoriteCheckbox.checked = false;
   showMyActivities();
+}
+
+// Returns false if the browser couldn't save it.
+function addToFavorites(activity) {
+  // Replace any favorite with the same name so it isn't listed twice.
+  const others = loadList(FAVORITES_KEY).filter(
+    (favorite) => !sameName(favorite.name, activity.name)
+  );
+  return saveList(FAVORITES_KEY, [...others, activity]);
 }
 
 function removeMyActivity(activity) {

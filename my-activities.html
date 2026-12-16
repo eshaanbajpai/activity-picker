@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My activities | Activity Picker</title>
-  <link rel="stylesheet" href="style.css">
+  <!-- Raise the ?v= number on every page after changing a .js or .css file,
+       so browsers load the new version instead of a saved copy. -->
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -54,6 +56,10 @@
           </div>
         </fieldset>
 
+        <div class="options options-one">
+          <label><input type="checkbox" id="add-to-favorites" name="favorite"> Also add to my favorites</label>
+        </div>
+
         <button type="submit" class="button primary">Add activity</button>
       </form>
 
@@ -65,8 +71,8 @@
     </div>
   </main>
 
-  <script src="activities.js"></script>
-  <script src="shared.js"></script>
-  <script src="my-activities.js"></script>
+  <script src="activities.js?v=3"></script>
+  <script src="shared.js?v=3"></script>
+  <script src="my-activities.js?v=3"></script>
 </body>
 </html>

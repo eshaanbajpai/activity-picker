@@ -10,7 +10,7 @@ Built with plain HTML, CSS and JavaScript. There is nothing to install and no bu
 - Offers another suggestion without repeating the one on screen, when there is more than one match
 - Saves favorites, and can pick from them first
 - Can show indoor activities, outdoor activities or both
-- Lets you add your own activities, which join the built-in list
+- Lets you add your own activities, which join the built-in list and can be saved as favorites
 - Works on desktop and mobile
 
 ## Run it
@@ -47,6 +47,10 @@ Add a line to the list in `activities.js`:
 - `time` is `"10 minutes"`, `"1 hour"` or `"An afternoon"`.
 - `energy` is one or more of `"low"`, `"medium"` and `"high"`.
 - Add `outdoor: true` for outdoor activities, and leave it out for indoor ones.
+
+## After changing a .js or .css file
+
+Browsers keep saved copies of these files. Raise the number in `?v=3` in all three HTML pages so visitors get the new version.
 
 ## Where data is saved
 
