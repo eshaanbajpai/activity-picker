@@ -41,7 +41,7 @@ function addMyActivity(event) {
     name: name,
     time: choices.get("time"),
     energy: [choices.get("energy")],
-    outdoor: choices.has("outdoor"), // a checkbox is only included when checked
+    outdoor: choices.get("place") === "outdoors",
   });
 
   if (!saveList(MY_ACTIVITIES_KEY, myActivities)) {

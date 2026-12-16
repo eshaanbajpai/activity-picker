@@ -9,26 +9,13 @@ const favoriteButton = document.getElementById("favorite-button");
 
 let currentActivity = null;
 
-function getAllActivities() {
-  return [...builtInActivities, ...loadList(MY_ACTIVITIES_KEY)];
-}
-
-// Use the current version of each favorite, or the saved copy if the
-// activity is no longer in the picker.
-function getFavorites() {
-  const allActivities = getAllActivities();
-  return loadList(FAVORITES_KEY).map(
-    (favorite) => allActivities.find((activity) => sameName(activity.name, favorite.name)) || favorite
-  );
-}
-
-// Time, energy and outdoor are strict: an activity must fit all of them.
+// Time, energy and place are strict: an activity must fit all of them.
 function findMatches(activities, choices) {
   return activities.filter(
     (activity) =>
       activity.time === choices.time &&
       activity.energy.includes(choices.energy) &&
-      (!choices.outdoorOnly || activity.outdoor === true)
+      (choices.place === "either" || getPlace(activity) === choices.place)
   );
 }
 
@@ -79,8 +66,8 @@ function suggestActivity() {
   const choices = {
     time: formData.get("time"),
     energy: formData.get("energy"),
+    place: formData.get("place"),
     favoritesFirst: formData.has("favorites"), // a checkbox is only included when checked
-    outdoorOnly: formData.has("outdoor"),
   };
   const { matches, notice } = getMatches(choices);
 

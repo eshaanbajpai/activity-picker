@@ -9,7 +9,7 @@ Built with plain HTML, CSS and JavaScript. There is nothing to install and no bu
 - Suggests a random activity that matches your time and energy
 - Offers another suggestion without repeating the one on screen, when there is more than one match
 - Saves favorites, and can pick from them first
-- Can show outdoor activities only
+- Can show indoor activities, outdoor activities or both
 - Lets you add your own activities, which join the built-in list
 - Works on desktop and mobile
 

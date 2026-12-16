@@ -4,7 +4,7 @@ const favoritesList = document.getElementById("favorites-list");
 const favoritesEmpty = document.getElementById("favorites-empty");
 
 function showFavorites() {
-  renderActivityList(favoritesList, favoritesEmpty, loadList(FAVORITES_KEY), removeFavorite);
+  renderActivityList(favoritesList, favoritesEmpty, getFavorites(), removeFavorite);
 }
 
 function removeFavorite(activity) {

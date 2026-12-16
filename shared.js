@@ -30,10 +30,28 @@ function sameName(a, b) {
   return a.trim().toLowerCase() === b.trim().toLowerCase();
 }
 
+// The built-in activities plus any the user added.
+function getAllActivities() {
+  return [...builtInActivities, ...loadList(MY_ACTIVITIES_KEY)];
+}
+
+// Use the current version of each favorite, or the saved copy if the
+// activity is no longer in the picker.
+function getFavorites() {
+  const allActivities = getAllActivities();
+  return loadList(FAVORITES_KEY).map(
+    (favorite) => allActivities.find((activity) => sameName(activity.name, favorite.name)) || favorite
+  );
+}
+
+// "indoors" or "outdoors"
+function getPlace(activity) {
+  return activity.outdoor ? "outdoors" : "indoors";
+}
+
 // Example: "10 minutes, low or medium energy, outdoors"
 function describeActivity(activity) {
-  const place = activity.outdoor ? ", outdoors" : "";
-  return `${activity.time}, ${activity.energy.join(" or ")} energy${place}`;
+  return `${activity.time}, ${activity.energy.join(" or ")} energy, ${getPlace(activity)}`;
 }
 
 // Fill a <ul> with activities, each with a Remove button.
