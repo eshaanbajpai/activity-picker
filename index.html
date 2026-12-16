@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Answer two questions and get one idea for something to do around Purdue, in your hall or in your room.">
+  <title>Activity Picker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Activity Picker</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Picker</a>
+      <a href="favorites.html">Favorites</a>
+      <a href="my-activities.html">My activities</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>What should I do right now?</h1>
+    <p class="intro">Answer two questions and get one idea for something to do around Purdue, in your hall or in your room.</p>
+
+    <div class="columns">
+      <form id="picker-form">
+        <fieldset>
+          <legend>How much time do you have?</legend>
+          <div class="options">
+            <label><input type="radio" name="time" value="10 minutes"> 10 minutes</label>
+            <label><input type="radio" name="time" value="1 hour" checked> 1 hour</label>
+            <label><input type="radio" name="time" value="An afternoon"> An afternoon</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>How much energy do you have?</legend>
+          <div class="options">
+            <label><input type="radio" name="energy" value="low"> Low</label>
+            <label><input type="radio" name="energy" value="medium" checked> Medium</label>
+            <label><input type="radio" name="energy" value="high"> High</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Narrow it down (optional)</legend>
+          <div class="options options-two">
+            <label><input type="checkbox" name="favorites"> Pick from my favorites</label>
+            <label><input type="checkbox" name="outdoor"> Outdoor activities only</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="button primary">Pick something for me</button>
+      </form>
+
+      <!-- picker.js shows one of these three panels at a time -->
+      <div aria-live="polite">
+        <section id="empty-panel" class="panel panel-empty">
+          <p>Your suggestion will show up here.</p>
+        </section>
+
+        <section id="suggestion-panel" class="panel panel-suggestion" hidden>
+          <p class="details">Try this</p>
+          <h2 id="suggestion-name"></h2>
+          <p id="suggestion-description"></p>
+          <p id="suggestion-details" class="details"></p>
+          <p id="suggestion-note" hidden></p>
+          <div class="button-row">
+            <button type="button" id="another-button" class="button primary">Another one</button>
+            <button type="button" id="favorite-button" class="button">Save to favorites</button>
+          </div>
+        </section>
+
+        <section id="no-match-panel" class="panel panel-empty" hidden>
+          <h2>Nothing fits that combination</h2>
+          <p>Try changing your choices, or <a href="my-activities.html">add your own activity</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="activities.js"></script>
+  <script src="shared.js"></script>
+  <script src="picker.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My activities | Activity Picker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Activity Picker</a>
+    <nav aria-label="Main">
+      <a href="index.html">Picker</a>
+      <a href="favorites.html">Favorites</a>
+      <a href="my-activities.html" aria-current="page">My activities</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>My activities</h1>
+    <p class="intro">Add your own ideas to the picker.</p>
+
+    <div class="columns">
+      <form id="add-form" novalidate>
+        <div>
+          <label class="field-label" for="activity-name">What's the activity?</label>
+          <input type="text" id="activity-name" maxlength="80" autocomplete="off" aria-describedby="form-message">
+          <p id="form-message" class="form-message" role="status"></p>
+        </div>
+
+        <fieldset>
+          <legend>How much time does it take?</legend>
+          <div class="options">
+            <label><input type="radio" name="time" value="10 minutes"> 10 minutes</label>
+            <label><input type="radio" name="time" value="1 hour" checked> 1 hour</label>
+            <label><input type="radio" name="time" value="An afternoon"> An afternoon</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>How much energy does it need?</legend>
+          <div class="options">
+            <label><input type="radio" name="energy" value="low"> Low</label>
+            <label><input type="radio" name="energy" value="medium" checked> Medium</label>
+            <label><input type="radio" name="energy" value="high"> High</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Where is it?</legend>
+          <div class="options options-two">
+            <label><input type="checkbox" name="outdoor"> It's an outdoor activity</label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="button primary">Add activity</button>
+      </form>
+
+      <section>
+        <h2 class="list-heading">Activities you added</h2>
+        <ul id="my-list" class="activity-list"></ul>
+        <p id="my-empty" hidden>Nothing here yet. Activities you add will be listed here and included in the picker.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="activities.js"></script>
+  <script src="shared.js"></script>
+  <script src="my-activities.js"></script>
+</body>
+</html>

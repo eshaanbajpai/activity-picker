@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Favorites | Activity Picker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-name" href="index.html">Activity Picker</a>
+    <nav aria-label="Main">
+      <a href="index.html">Picker</a>
+      <a href="favorites.html" aria-current="page">Favorites</a>
+      <a href="my-activities.html">My activities</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Favorites</h1>
+    <p class="intro">Ideas you saved for later.</p>
+
+    <ul id="favorites-list" class="activity-list"></ul>
+    <p id="favorites-empty" hidden>You haven't saved anything yet. <a href="index.html">Pick an activity</a> and save the ones you like.</p>
+  </main>
+
+  <script src="activities.js"></script>
+  <script src="shared.js"></script>
+  <script src="favorites.js"></script>
+</body>
+</html>

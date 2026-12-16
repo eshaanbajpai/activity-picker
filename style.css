@@ -1,0 +1,351 @@
+/* Change these to restyle the whole site */
+:root {
+  --text: #1c2b28;
+  --text-soft: #52625e;
+  --line: #7f908b;
+  --accent: #0f6b57;
+  --accent-dark: #0a4f40;
+  --tint: #e4f1ec;
+  --error: #a82a1c;
+  --radius: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Keeps "hidden" working on elements that also set display */
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: 12px 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+.site-name {
+  font-weight: 700;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.site-header nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+/* Page layout */
+main {
+  max-width: 1136px;
+  margin: 0 auto;
+  padding: 56px 48px;
+}
+
+h1 {
+  font-size: 2.75rem;
+  line-height: 1.15;
+}
+
+.intro {
+  margin: 10px 0 40px;
+  color: var(--text-soft);
+  font-size: 1.125rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 48px;
+}
+
+/* Forms */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend,
+.field-label,
+.list-heading {
+  display: block;
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.options-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 10px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.options label:hover {
+  border-color: var(--accent);
+}
+
+.options label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+.options input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+input[type="text"] {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  color: inherit;
+  font: inherit;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.form-message:not(:empty) {
+  margin-top: 8px;
+}
+
+.form-message {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.form-message.error {
+  color: var(--error);
+}
+
+/* Buttons */
+.button {
+  min-height: 52px;
+  padding: 12px 20px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--tint);
+}
+
+.button.primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.button.primary:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+}
+
+.button.small {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.9375rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button-row .button {
+  flex: 1 1 180px;
+}
+
+/* Suggestion panel */
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 324px;
+  padding: 28px;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+}
+
+.panel h2 {
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+
+.panel-empty {
+  border: 2px dashed var(--line);
+  text-align: center;
+}
+
+.panel-suggestion {
+  background: var(--tint);
+}
+
+.panel-suggestion h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  color: var(--text-soft);
+  font-size: 0.9375rem;
+}
+
+/* Lists on Favorites and My activities */
+.activity-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.activity-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.activity-list li > div {
+  min-width: 0;
+}
+
+.activity-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* Small screens */
+@media (max-width: 800px) {
+  .site-header {
+    padding: 8px 24px;
+  }
+
+  main {
+    padding: 32px 24px;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .intro {
+    margin-bottom: 28px;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .panel {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .options label {
+    min-height: 48px;
+  }
+}
