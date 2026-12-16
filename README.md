@@ -50,7 +50,7 @@ Add a line to the list in `activities.js`:
 
 ## After changing a .js or .css file
 
-Browsers keep saved copies of these files. Raise the number in `?v=3` in all three HTML pages so visitors get the new version.
+Browsers keep saved copies of these files. Raise the number in `?v=4` in all three HTML pages so visitors get the new version.
 
 ## Where data is saved
 
