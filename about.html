@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Activity Picker chooses an activity and where it saves your favorites.">
+  <title>About | Activity Picker</title>
+  <!-- Raise the ?v= number on every page after changing a .js or .css file,
+       so browsers load the new version instead of a saved copy. -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css?v=7">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a class="site-name" href="index.html"><img src="images/logo.png" alt="" width="40" height="40"> Activity Picker</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Picker</a></li>
+        <li><a href="my-activities.html">My activities</a></li>
+        <li><a href="all-activities.html">All activities</a></li>
+        <li><a href="favorites.html">Favorites</a></li>
+        <li><a href="campus-guide.html">Campus guide</a></li>
+        <li><a href="hall-guide.html">Hall guide</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="float-title">About</h1>
+    <div class="float-image">
+      <picture>
+        <source srcset="images/logo.png" media="(prefers-reduced-motion: reduce)">
+        <img src="images/rolling-die.gif" alt="A die rolling through its numbers" width="64" height="64">
+      </picture>
+    </div>
+    <p class="intro">Activity Picker helps Purdue students decide what to do with their free time.</p>
+
+    <nav class="jump-links" aria-label="On this page">
+      <ul>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#your-data">Your data</a></li>
+      </ul>
+    </nav>
+
+    <section id="how-it-works" class="guide-section">
+      <h2>How it works</h2>
+      <ol>
+        <li>You choose your time, your energy and indoors or outdoors.</li>
+        <li>The site finds every activity that fits.</li>
+        <li>It picks one at random, and avoids repeating the last one when it can.</li>
+      </ol>
+    </section>
+
+    <section id="questions" class="guide-section">
+      <h2>Questions</h2>
+      <h3>Why does it say nothing fits?</h3>
+      <p>No activity matches all your choices. Change one, or <a href="my-activities.html">add your own activity</a>.</p>
+      <h3>Why does it keep showing the same two activities?</h3>
+      <p>Only two fit your choices. Choosing "Either" for indoors or outdoors usually gives you more.</p>
+      <h3>Can it pick from my favorites first?</h3>
+      <p>Yes. Check "Pick from my favorites" on the <a href="index.html">picker</a>. If no favorite fits, you'll get something else and a message that says so.</p>
+    </section>
+
+    <section id="your-data" class="guide-section">
+      <h2>Your data</h2>
+      <p>Favorites and activities you add are saved only in this browser. They aren't sent anywhere, and clearing your browsing data deletes them.</p>
+    </section>
+
+  </main>
+</body>
+</html>

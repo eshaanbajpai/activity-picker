@@ -45,6 +45,15 @@ a:hover {
   color: var(--accent-dark);
 }
 
+/* A small icon beside links that leave the site */
+a[href^="http"] {
+  padding-right: 17px;
+  background-image: url("../images/external-link.svg");
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-size: 12px 12px;
+}
+
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
@@ -73,16 +82,22 @@ a:hover {
   text-decoration: underline;
 }
 
-.site-name {
+.site-header .site-name {
+  gap: 12px;
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.site-header nav {
+/* Menus are unordered lists, shown in a row without bullets */
+.site-header nav ul,
+.jump-links ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .site-header nav a[aria-current="page"] {
@@ -94,6 +109,11 @@ a:hover {
 }
 
 /* Page layout */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 main {
   max-width: 1136px;
   margin: 0 auto;
@@ -282,7 +302,7 @@ input[aria-invalid="true"] {
   background: var(--tint);
 }
 
-.panel-suggestion h2 {
+#suggestion-name {
   font-size: 2rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -331,6 +351,112 @@ input[aria-invalid="true"] {
   overflow-wrap: anywhere;
 }
 
+.activity-description {
+  margin: 2px 0;
+}
+
+/* Guide pages, All activities and About */
+.jump-links ul {
+  gap: 8px;
+}
+
+.jump-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.jump-links a:hover {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+
+.guide-section {
+  margin-top: 48px;
+}
+
+.guide-section h2 {
+  margin-bottom: 12px;
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+
+.guide-section h3 {
+  margin: 20px 0 4px;
+  font-size: 1.125rem;
+}
+
+.guide-section > p,
+.guide-section > ul:not(.activity-list),
+.guide-section ol {
+  max-width: 68ch;
+  margin-bottom: 12px;
+}
+
+.guide-section li + li {
+  margin-top: 6px;
+}
+
+.guide-section .activity-list {
+  margin-bottom: 16px;
+}
+
+.guide-section .activity-list li {
+  margin-top: 0;
+}
+
+.wide-image {
+  display: block;
+  width: 100%;
+  margin-bottom: 32px;
+  border-radius: var(--radius);
+}
+
+/* About page: the die sits just after the heading, on the same line */
+.float-title {
+  float: left;
+}
+
+.float-image {
+  float: left;
+  margin: -6px 0 0 8px;
+}
+
+.float-image + .intro {
+  clear: both; /* start below the heading and the die */
+  padding-top: 10px;
+}
+
+.places-table {
+  width: 100%;
+  max-width: 720px;
+  margin-top: 40px;
+  border-collapse: collapse;
+}
+
+.places-table caption {
+  margin-bottom: 12px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.places-table th,
+.places-table td {
+  padding: 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.places-table thead th {
+  background-color: var(--tint);
+}
+
 /* Small screens */
 @media (max-width: 800px) {
   .site-header {
@@ -347,6 +473,10 @@ input[aria-invalid="true"] {
 
   .intro {
     margin-bottom: 28px;
+  }
+
+  .float-image {
+    margin-top: -14px;
   }
 
   .columns {
@@ -366,5 +496,11 @@ input[aria-invalid="true"] {
 
   .options label {
     min-height: 48px;
+  }
+
+  .places-table th,
+  .places-table td {
+    padding: 8px;
+    font-size: 0.9375rem;
   }
 }
