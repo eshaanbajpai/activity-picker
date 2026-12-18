@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A white die with three dots, for a random pick -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,34h28a6,6 0 0 1 6,6v28a6,6 0 0 1 -6,6h-28a6,6 0 0 1 -6,-6v-28a6,6 0 0 1 6,-6z" />
+    <path
+        android:fillColor="#0F6B57"
+        android:pathData="M40,44a4,4 0 1 0 8,0a4,4 0 1 0 -8,0zM50,54a4,4 0 1 0 8,0a4,4 0 1 0 -8,0zM60,64a4,4 0 1 0 8,0a4,4 0 1 0 -8,0z" />
+</vector>

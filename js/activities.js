@@ -1,8 +1,9 @@
-// The built-in pool of activities, all at or near Purdue in West Lafayette.
+// The built-in pool of activities. This includes indoor and outdoor activities.
+// All the activities are at or near Purdue in West Lafayette, and in residence hall / dorm room.
 //
 // time:    "10 minutes", "1 hour" or "An afternoon"
 // energy:  one or more of "low", "medium" and "high"
-// outdoor: true for outdoor activities (leave it out for indoor ones)
+// outdoor: true for outdoor activities (no true flag for indoor ones)
 //
 // There is nothing for 10 minutes + high energy, so that combination
 // shows the "Nothing fits" message until someone adds an activity for it.

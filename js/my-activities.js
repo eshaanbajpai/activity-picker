@@ -73,12 +73,22 @@ function addToFavorites(activity) {
   return saveList(FAVORITES_KEY, [...others, activity]);
 }
 
+// Remove the activity from this list and from favorites, so it is gone everywhere.
 function removeMyActivity(activity) {
-  const remaining = loadList(MY_ACTIVITIES_KEY).filter(
-    (mine) => !sameName(mine.name, activity.name)
+  const isDifferent = (other) => !sameName(other.name, activity.name);
+  const favorites = loadList(FAVORITES_KEY);
+  const remainingFavorites = favorites.filter(isDifferent);
+  const wasFavorite = remainingFavorites.length < favorites.length;
+
+  saveList(MY_ACTIVITIES_KEY, loadList(MY_ACTIVITIES_KEY).filter(isDifferent));
+  if (wasFavorite) {
+    saveList(FAVORITES_KEY, remainingFavorites);
+  }
+
+  showMessage(
+    `Removed "${activity.name}"${wasFavorite ? " from your activities and favorites" : ""}.`,
+    false
   );
-  saveList(MY_ACTIVITIES_KEY, remaining);
-  showMessage("", false);
   showMyActivities();
 }
 
